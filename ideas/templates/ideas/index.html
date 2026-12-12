@@ -1,0 +1,84 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roadmap Board</title>
+
+    <link rel="stylesheet" href="{% static 'ideas/css/app.css' %}">
+    <script src="{% static 'ideas/js/app.js' %}" defer></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="rb-header">
+        <div class="rb-header-inner">
+
+            <a href="/" class="rb-brand">
+                <span class="rb-logo">R</span>
+                <span class="rb-brand-name">Roadmap Board</span>
+            </a>
+
+            <nav class="rb-nav">
+                <a href="/" class="rb-link">Home</a>
+                <a href="/submit/" class="rb-btn rb-btn--primary">Submit Idea</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="rb-main">
+
+        <h1 class="rb-h1">Vote for the next video</h1>
+
+        <p class="rb-lead">
+            Share an idea, back the ones you want.
+            The most-voted ideas get built first.
+        </p>
+
+        <!-- Filters -->
+        <nav class="rb-filters" aria-label="Filter by status">
+            <a href="/" class="rb-chip is-active">All</a>
+            <a href="/?status=open" class="rb-chip">Open</a>
+            <a href="/?status=planned" class="rb-chip">Planned</a>
+            <a href="/?status=in_progress" class="rb-chip">In Progress</a>
+            <a href="/?status=done" class="rb-chip">Done</a>
+        </nav>
+
+        <!-- Ideas List -->
+        <ul class="rb-list">
+            {% for idea in ideas %}
+            <li class="rb-row">
+
+                <div class="rb-vote-form">
+                    <button class="rb-vote" type="button">
+                        <span>▲</span>
+                        <span class="rb-count">{{idea.votes}}</span>
+                    </button>
+                </div>
+
+                <div>
+                    <a href="/ideas/1/" class="rb-row-title">
+                        {{idea.title}}
+                    </a>
+
+                    <p class="rb-row-desc">
+                        {{idea.description}}
+                    </p>
+
+                </div>
+
+                <span class="rb-status rb-status--open">{{idea.status}}</span>
+
+            </li>
+            {% endfor %}
+        </ul>
+
+    </main>
+
+</body>
+</html>
